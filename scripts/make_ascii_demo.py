@@ -39,7 +39,7 @@ DATA_CACHE = Path(__file__).resolve().parent / ".demo_data.json"
 VW, VH = 1280, 720
 FPS = 30
 DURATION = 31.0
-CRF = 20
+CRF = 26  # el grano del shader encarece mucho el H.264: 26 deja ~5 MB en 31 s
 
 # ------------------------------------------------------------------- paletas
 # Rampa de densidad propia: del ascuas al núcleo incandescente.
@@ -1051,7 +1051,7 @@ def main(argv=None) -> int:
     ap.add_argument("--only-mp4", action="store_true")
     ap.add_argument("--out", default="ascii-promo")
     ap.add_argument("--duration", type=float, default=None)
-    ap.add_argument("--gif-width", type=int, default=900)
+    ap.add_argument("--gif-width", type=int, default=560)
     args = ap.parse_args(argv)
 
     duration = args.duration or DURATION
@@ -1110,9 +1110,9 @@ def main(argv=None) -> int:
 
     if not args.only_mp4:
         gif_cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(out_mp4), "-vf",
-                   f"fps=12,scale={args.gif_width}:-1:flags=lanczos,split[a][b];"
-                   "[a]palettegen=max_colors=200:stats_mode=diff[p];"
-                   "[b][p]paletteuse=dither=bayer:bayer_scale=3",
+                   f"fps=6,scale={args.gif_width}:-1:flags=area,split[a][b];"
+                   "[a]palettegen=max_colors=48:stats_mode=diff[p];"
+                   "[b][p]paletteuse=dither=none",
                    "-loop", "0", str(out_gif)]
         subprocess.run(gif_cmd, check=True)
         log(f"✓ {out_gif.relative_to(ROOT)}  ({out_gif.stat().st_size / 1e6:.1f} MB)")
