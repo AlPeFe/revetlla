@@ -46,6 +46,27 @@ revetlla search --from 2026-10-26 --to 2026-11-02 --region andorra
   - 🔗 Fuente: **femturisme.cat** — https://femturisme.cat/es/agenda
 ```
 
+## Vídeo de presentación
+
+<p align="center">
+  <a href="assets/demo.mp4">
+    <img src="assets/demo.gif" alt="revetlla en acción: fuentes, búsqueda por fechas, tabla por lugar y Andorra" width="860">
+  </a>
+</p>
+
+<p align="center">
+  <sub>30 s · <a href="assets/demo.mp4">MP4 (H.264, 0,6 MB)</a> · <a href="assets/demo.gif">GIF</a></sub>
+</p>
+
+El vídeo se genera desde código, con **salida real del comando** (nada simulado a
+mano): `scripts/make_demo.py` ejecuta las búsquedas, captura el texto y lo anima
+sobre un terminal dibujado con Pillow; ffmpeg monta el MP4 y el GIF.
+
+```bash
+uv run --with pillow python scripts/make_demo.py          # assets/demo.mp4 + assets/demo.gif
+uv run --with pillow python scripts/make_demo.py --only-mp4
+```
+
 ## Instalar
 
 **Cero dependencias** (sólo la stdlib de Python ≥ 3.9), así que instalar es trivial:
@@ -89,6 +110,7 @@ revetlla sources
 | `--starting` | Sólo eventos que empiezan en el rango (excluye lo ya en curso) |
 | `--limit, -n` | Máximo de eventos |
 | `--format, -f` | `md` (def.), `table`, `json`, `csv` |
+| `--no-url` | En `table`: oculta la columna URL (terminales estrechos) |
 | `--out, -o` | Guarda la salida en fichero |
 | `--no-details` | No enriquece con fichas de detalle (más rápido) |
 | `--no-cache` / `--cache-ttl S` | Control de caché |

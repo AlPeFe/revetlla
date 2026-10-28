@@ -89,6 +89,10 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["md", "markdown", "table", "json", "csv"],
         help="Formato de salida (md por defecto: incluye fuentes y enlaces)",
     )
+    s.add_argument(
+        "--no-url", action="store_true",
+        help="En tabla: oculta la columna URL (terminales estrechos); los enlaces siguen en --format md/json",
+    )
     s.add_argument("--out", "-o", help="Guarda la salida en un fichero")
     s.add_argument("--no-details", action="store_true", help="No enriquece con fichas de detalle (más rápido)")
     s.add_argument("--no-cache", action="store_true", help="Ignora la caché en disco")
@@ -180,6 +184,7 @@ def cmd_search(args: argparse.Namespace) -> int:
         dto=dto,
         sources_report=report,
         title=title,
+        show_url=not args.no_url,
     )
 
     if args.out:

@@ -7,7 +7,7 @@ import io
 import json
 from collections import Counter, defaultdict
 from datetime import date
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from .models import Event, truncate
 
@@ -40,13 +40,23 @@ def render_markdown(
     if sources_report:
         lines.append("## Fuentes")
         lines.append("")
-        lines.append("| Fuente | Estado | Eventos | URL consultada |")
-        lines.append("|---|---|---|---|")
+        rows = []
         for key, info in sources_report.items():
             status = "OK" if info.get("status") == "ok" else f"ERROR: {info.get('error', '')}"
+            url = str(info.get("url", ""))
+            rows.append([str(info.get("name", key)), status, str(info.get("count", 0)), f"[{url}]({url})"])
+        widths = [max(len(r[i]) for r in rows + [["Fuente", "Estado", "Eventos"]]) for i in range(3)]
+        lines.append(
+            "| " + " | ".join(["Fuente".ljust(widths[0]), "Estado".ljust(widths[1]),
+                                "Eventos".rjust(widths[2])]) + " | URL consultada |"
+        )
+        lines.append(
+            "|" + "|".join(["-" * (w + 2) for w in widths]) + "|----------------|"
+        )
+        for name, status, count, url in rows:
             lines.append(
-                f"| {info.get('name', key)} | {status} | {info.get('count', 0)} | "
-                f"[{info.get('url', '')}]({info.get('url', '')}) |"
+                f"| {name.ljust(widths[0])} | {status.ljust(widths[1])} | "
+                f"{count.rjust(widths[2])} | {url} |"
             )
         lines.append("")
 
@@ -111,20 +121,20 @@ def render_markdown(
     return "\n".join(lines) + "\n"
 
 
-def render_table(events: Sequence[Event]) -> str:
+def render_table(events: Sequence[Event], show_url: bool = True) -> str:
+    """Tabla de terminal; con ``show_url=False`` ocupa la mitad (terminales estrechos)."""
     if not events:
         return "Sin resultados.\n"
-    rows = [("FECHA", "EVENTO", "LUGAR", "FUENTE", "URL")]
+    header = ("FECHA", "EVENTO", "LUGAR", "FUENTE") + (("URL",) if show_url else ())
+    rows: List[Tuple[str, ...]] = [header]
     for ev in events:
-        rows.append(
-            (
-                ev.human_dates(),
-                truncate(ev.title, 70),
-                truncate(ev.city or "—", 22),
-                ev.source_name,
-                ev.url,
-            )
+        row = (
+            ev.human_dates(),
+            truncate(ev.title, 70),
+            truncate(ev.city or "—", 22),
+            ev.source_name,
         )
+        rows.append(row + ((ev.url,) if show_url else ()))
     widths = [max(len(r[i]) for r in rows) for i in range(len(rows[0]) - 1)]
     out = []
     for idx, row in enumerate(rows):
@@ -194,6 +204,7 @@ def render(
     dto: date,
     sources_report: Optional[Dict[str, Dict[str, object]]] = None,
     title: Optional[str] = None,
+    show_url: bool = True,
 ) -> str:
     fmt = (fmt or "md").lower()
     if fmt in ("md", "markdown"):
@@ -205,5 +216,5 @@ def render(
     if fmt == "csv":
         return render_csv(events)
     if fmt in ("table", "txt"):
-        return render_table(events)
+        return render_table(events, show_url=show_url)
     raise ValueError(f"Formato no soportado: {fmt}")
