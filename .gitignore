@@ -9,3 +9,7 @@ dist/
 *.json
 !examples/*.json
 .DS_Store
+
+# generación de vídeos (datos cacheados y logs de ffmpeg)
+scripts/.demo_data.json
+assets/*.ffmpeg.log

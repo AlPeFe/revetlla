@@ -46,7 +46,12 @@ revetlla search --from 2026-10-26 --to 2026-11-02 --region andorra
   - 🔗 Fuente: **femturisme.cat** — https://femturisme.cat/es/agenda
 ```
 
-## Vídeo de presentación
+## Vídeos de presentación
+
+Dos piezas, dos técnicas, el mismo producto. Se generan desde código con **datos
+reales** del CLI (nada inventado).
+
+### 1. Demo de terminal (referencia funcional)
 
 <p align="center">
   <a href="assets/demo.mp4">
@@ -55,16 +60,52 @@ revetlla search --from 2026-10-26 --to 2026-11-02 --region andorra
 </p>
 
 <p align="center">
-  <sub>30 s · <a href="assets/demo.mp4">MP4 (H.264, 0,6 MB)</a> · <a href="assets/demo.gif">GIF</a></sub>
+  <sub>32 s · <a href="assets/demo.mp4">MP4 (H.264, 0,7 MB)</a> · <a href="assets/demo.gif">GIF</a></sub>
 </p>
 
-El vídeo se genera desde código, con **salida real del comando** (nada simulado a
-mano): `scripts/make_demo.py` ejecuta las búsquedas, captura el texto y lo anima
-sobre un terminal dibujado con Pillow; ffmpeg monta el MP4 y el GIF.
+`scripts/make_demo.py` ejecuta los comandos, captura su stdout y lo anima sobre un
+terminal dibujado con Pillow (tecleo, cursor, tablas alineadas); ffmpeg monta el vídeo.
+
+### 2. Pieza ASCII — «Nit de revetlla» (marca)
+
+<p align="center">
+  <a href="assets/ascii-promo.mp4">
+    <img src="assets/ascii-promo.gif" alt="Revetlla en ASCII: la noche, la foguera, las seis fuentes encendiéndose y la agenda real" width="760">
+  </a>
+</p>
+
+<p align="center">
+  <sub>31 s · 1280×720 · <a href="assets/ascii-promo.mp4">MP4 (4,8 MB)</a> · <a href="assets/ascii-promo.gif">GIF</a></sub>
+</p>
+
+`scripts/make_ascii_demo.py` aplica el pipeline del skill **ascii-video**:
+cinco escenas (la noche y una chispa → la foguera con troncos y brasas → las seis
+fuentes encendiéndose con sus cifras reales → la agenda real escrita sobre brasa →
+el nombre en fuego ASCII con la senyera), tonemap adaptativo por percentiles,
+feedback vertical tipo calor y una cadena de shaders por escena (bloom, chromatic,
+scanlines, grain, vignette). El efecto de fuego, `vf_brasa`, es propio: envolvente
+cónica con balanceo lateral, turbulencia de combustión en dos octavas, lenguas que
+se desprenden y núcleo incandescente.
+
+### Comparación
+
+| | Demo de terminal | Pieza ASCII |
+|---|---|---|
+| Técnica | terminal simulado (Pillow) + salida real del CLI | canvas ASCII generativo + tonemap + shaders |
+| Cuenta qué es y cómo se usa | **sí** (comandos, tabla, enlaces) | **sí**, en clave de marca (fuentes y eventos reales) |
+| Legibilidad de datos | alta (texto nítido, monospace) | media (los datos son textura, no documentación) |
+| Coste de producción | ~1 min de render, 0,7 MB | ~4 min de render, 4,8 MB |
+| Uso | README, onboarding, docs | cabecera de repo, redes, presentación |
+| Riesgo | cero dependencias extra | requiere `numpy` + `pillow` + `ffmpeg` solo para generar |
+
+**Conclusión:** no compiten — el demo de terminal *documenta* y la pieza ASCII
+*vende*. El README se queda con el demo arriba (funcional) y la pieza ASCII como
+imagen de marca.
 
 ```bash
-uv run --with pillow python scripts/make_demo.py          # assets/demo.mp4 + assets/demo.gif
-uv run --with pillow python scripts/make_demo.py --only-mp4
+uv run --with pillow python scripts/make_demo.py                # assets/demo.*
+uv run --with numpy --with pillow python scripts/make_ascii_demo.py  # assets/ascii-promo.*
+uv run --with numpy --with pillow python scripts/make_ascii_demo.py --test-frames
 ```
 
 ## Instalar
