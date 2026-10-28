@@ -42,13 +42,18 @@ funcione en cualquier harness (Hermes, Claude Code/Desktop, Codex, Cursor, n8n�
 
 ## Uso rápido
 
-```bash
-# desde el repo, sin instalar nada
-python3 -m revetlla search --from 2026-11-01 --to 2026-11-07
+El comando se instala una vez y queda disponible en todo el sistema:
 
-# instalado como comando
-pipx install .        # o: pip install --user -e .
+```bash
+uv tool install .            # comando global aislado (recomendado)
+pipx install .               # alternativa
 revetlla search --days 3 --where girona
+```
+
+Sin instalar nada, desde el repo:
+
+```bash
+python3 -m revetlla search --from 2026-11-01 --to 2026-11-07
 ```
 
 ### Ejemplos canónicos
