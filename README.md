@@ -1,41 +1,78 @@
-# Eventero — agenda unificada de Cataluña y Andorra
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo.png" alt="revetlla — foguera de revetlla amb senyera" width="420">
+  </picture>
+</p>
 
-Busca eventos, fiestas, ferias y mercadillos en **Cataluña y Andorra** desde la
-terminal, la librería de Python o cualquier *harness* de IA (Hermes, Claude Code,
-Codex, Cursor…), **con la fuente citada y el enlace a cada evento**.
+<p align="center">
+  <em>La agenda de Cataluña y Andorra, encendida de una vez.</em><br>
+  Eventos, fiestas, ferias y mercadillos por fechas — con la fuente y el enlace de cada evento.
+</p>
 
-- **6 fuentes** consultadas en paralelo y normalizadas a un modelo común.
-- **Filtros por fechas** (`--from`, `--to`, `--days`), por lugar (`--where`),
-  por texto (`--q`), gratuitos (`--free`) y por ámbito (`--region`).
-- **Sólo Cataluña y Andorra**: los eventos de fuera de ámbito se descartan.
-- **Cero dependencias** (sólo stdlib de Python ≥ 3.9) → funciona en cualquier sitio.
-- Salidas **markdown / tabla / JSON / CSV**.
-- Caché en disco para no castigar las webs de origen.
+<p align="center">
+  <img alt="tests" src="https://img.shields.io/badge/tests-24%20passing-E4322B">
+  <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-221039">
+  <img alt="deps" src="https://img.shields.io/badge/dependencies-0-FF8A1F">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-FFC93C">
+</p>
 
 ---
 
-## Instalación
+**revetlla** (la verbena catalana de fuego y calderas) hace con la agenda lo que
+una revetlla hace con el pueblo: **enciende las seis fuentes públicas a la vez**,
+las mezcla en un único modelo de datos y te sirve la fiesta ordenada por días,
+filtrando por fechas, lugar y texto. Sólo Cataluña y Andorra.
 
 ```bash
-git clone git@github.com:AlPeFe/eventero.git
-cd eventero
-python3 -m eventero sources              # sin instalar nada
+revetlla search --from hoy --days 3           # este fin de semana
+revetlla search --days 7 --where girona       # cerca de Girona
+revetlla search --from 2026-11-01 --to 2026-11-07 --free
+revetlla search --from 2026-10-26 --to 2026-11-02 --region andorra
+```
 
-# o instalar el comando:
-pipx install .        # recomendado
-# pip install --user -e .
+```
+## Fuentes
+| Fuente | Estado | Eventos | URL consultada |
+| femturisme.cat | OK | 33 | https://femturisme.cat/es/agenda |
+| festacatalunya.cat | OK | 813 | https://www.festacatalunya.cat/es |
+| catalunya.com | OK | 21 | https://www.catalunya.com/es/que-hacer/agenda |
+| agenda.cultura.gencat.cat | OK | 189 | https://agenda.cultura.gencat.cat/ |
+| catalunyaturisme.cat | OK | 0 | https://catalunyaturisme.cat/es/agenda/ |
+| mercadillosemanal.com | OK | 148 | https://www.mercadillosemanal.com/ |
+
+### sábado 31/10/2026
+- **[Castaween en Fondarella](https://femturisme.cat/es/agenda/castaween-en-fondarella)** — 📍 Fondarella · 🗓️ 31 oct 2026
+  - 🔗 Fuente: **femturisme.cat** — https://femturisme.cat/es/agenda
+```
+
+## Instalar
+
+**Cero dependencias** (sólo la stdlib de Python ≥ 3.9), así que instalar es trivial:
+
+```bash
+uv tool install /ruta/a/revetlla     # comando global aislado  (recomendado)
+pipx install /ruta/a/revetlla        # equivalente con pipx
+# desde el repo, sin instalar nada:
+python3 -m revetlla search --days 3
+```
+
+Para refrescar el comando tras un `git pull`:
+
+```bash
+uv tool install --force /home/polaper/projects/revetlla
 ```
 
 ## Uso
 
 ```bash
-eventero search --from 2026-11-01 --to 2026-11-07
-eventero search --days 3 --where girona
-eventero search --days 14 --q jazz --free --limit 20
-eventero search --from 2026-10-26 --to 2026-11-02 --region andorra
-eventero search --days 7 --starting --source gencat,femturisme --format table
-eventero search --from hoy --days 3 --format json -o fin-de-semana.json
-eventero sources
+revetlla search --from 2026-11-01 --to 2026-11-07
+revetlla search --days 3 --where girona
+revetlla search --days 14 --q jazz --free --limit 20
+revetlla search --from 2026-10-26 --to 2026-11-02 --region andorra
+revetlla search --days 7 --starting --source gencat,femturisme --format table
+revetlla search --from hoy --days 3 --format json -o fin-de-semana.json
+revetlla sources
 ```
 
 ### Opciones de `search`
@@ -60,18 +97,15 @@ eventero sources
 
 ## Salida
 
-`--format md` incluye siempre:
+`--format md` incluye siempre la tabla de fuentes y, por evento, el enlace y la fuente:
 
 ```
-## Fuentes
-| Fuente | Estado | Eventos | URL consultada |
-...
 ### sábado 01/11/2026
 - **[Fira de Tardor](https://…)** — 📍 Cervera · 🗓️ 01 nov 2026 → 02 nov 2026 · 💶 Gratis
   - 🔗 Fuente: **catalunya.com** — https://www.catalunya.com/es/que-hacer/agenda
 ```
 
-La estructura JSON:
+Estructura JSON:
 
 ```json
 {
@@ -94,16 +128,16 @@ La estructura JSON:
 | `catalunyaturisme` | https://catalunyaturisme.cat/es/agenda/ | WP REST de The Events Calendar `/wp-json/tribe/events/v1/events?start_date=&end_date=` | servidor |
 | `mercadillos` | https://www.mercadillosemanal.com/ | páginas `/en.<provincia>.el.<dia>`; JSON embebido (RSC) con `dias`/`horario` | generación de ocurrencias por día de la semana |
 
-Ámbito: municipios de Cataluña + parroquias de Andorra. `eventero/filters.py`
+Ámbito: municipios de Cataluña + parroquias de Andorra. `revetlla/filters.py`
 mantiene las listas y una denylist de provincias/ciudades de fuera de ámbito.
 
 ## Uso como librería
 
 ```python
 from datetime import date
-from eventero.sources import resolve
-from eventero.filters import apply_filters
-from eventero.render import render_markdown
+from revetlla.sources import resolve
+from revetlla.filters import apply_filters
+from revetlla.render import render_markdown
 
 results = [s.fetch(date(2026, 11, 1), date(2026, 11, 7), cache_ttl=1800)
            for s in resolve(["all"])]
@@ -112,12 +146,29 @@ week = apply_filters(events, date(2026, 11, 1), date(2026, 11, 7), where="Girona
 print(render_markdown(week, dfrom=date(2026, 11, 1), dto=date(2026, 11, 7)))
 ```
 
-## Estructura del proyecto
+## Skill para agentes
+
+`SKILL.md` en la raíz es un *skill* en formato Agent Skills (frontmatter + reglas
+de atribución), listo para Hermes, Claude Code/Desktop, Codex o cualquier harness
+que lea `SKILL.md`: le enseña el comando, las fuentes y las trampas conocidas.
+
+## Branding
+
+| Fichero | Uso |
+|---|---|
+| `assets/icon.svg` / `icon.png` | avatar / social preview (512×512) |
+| `assets/logo.svg` / `logo.png` | lockup para fons clar |
+| `assets/logo-dark.svg` / `logo-dark.png` | lockup para fons fosc |
+| `assets/wordmark.svg` / `wordmark.png` | nombre suelto |
+| `assets/palette.md` | paleta y criterios de marca |
+
+## Estructura
 
 ```
-eventero/
+revetlla/
 ├── SKILL.md                 # skill para harnesss de IA (Agent Skills)
-├── eventero/
+├── assets/                  # branding: icon, logo, logo-dark, wordmark, palette
+├── revetlla/
 │   ├── cli.py               # argumentos y orquestación
 │   ├── filters.py           # fechas, ámbito geográfico, texto
 │   ├── http.py              # urllib + reintentos + caché en disco
@@ -135,10 +186,10 @@ python3 -m unittest discover -s tests -v
 
 ## Legal y cortesía
 
-Los datos son de terceros y se obtienen de páginas públicas; este proyecto no
+Los datos son de terceros y se obtienen de páginas públicas; el proyecto no
 redistribuye bases de datos, sólo consulta y cita la fuente con enlace. Respeta
-los términos de cada sitio, usa la caché y no lances barridos masivos.
-Cada evento incluye su `source_url` y su `url` para atribución.
+los términos de cada sitio, usa la caché y no lances barridos masivos. Cada
+evento incluye `source_url` y `url` para la atribución.
 
 ## Licencia
 

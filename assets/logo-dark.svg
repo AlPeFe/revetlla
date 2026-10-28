@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-label="revetlla">
+  <defs>
+    <linearGradient id="bgD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C0A1E"/>
+      <stop offset="0.55" stop-color="#221039"/>
+      <stop offset="1" stop-color="#3A0F2E"/>
+    </linearGradient>
+    <radialGradient id="glowD" cx="0.5" cy="0.62" r="0.55">
+      <stop offset="0" stop-color="#FF8A1F" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#FF6B2C" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FF6B2C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="foD" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FFC93C"/>
+      <stop offset="0.45" stop-color="#FF8A1F"/>
+      <stop offset="1" stop-color="#E4322B"/>
+    </linearGradient>
+    <linearGradient id="fmD" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="#FFE47A"/>
+      <stop offset="0.6" stop-color="#FFB627"/>
+      <stop offset="1" stop-color="#FF6B2C"/>
+    </linearGradient>
+    <linearGradient id="fiD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C9"/>
+      <stop offset="1" stop-color="#FFD84D"/>
+    </linearGradient>
+    <linearGradient id="txtD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F7F1E8"/>
+      <stop offset="1" stop-color="#FFE9C9"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(10 10)">
+    <rect x="0" y="0" width="240" height="240" rx="56" fill="url(#bgD)"/>
+    <rect x="4" y="4" width="232" height="232" rx="52" fill="none" stroke="#FFC93C" stroke-opacity="0.14" stroke-width="2"/>
+    <circle cx="120" cy="140" r="92" fill="url(#glowD)"/>
+    <g fill="#FFC93C">
+      <circle cx="62" cy="82" r="3" opacity="0.9"/>
+      <circle cx="182" cy="96" r="2.5" opacity="0.75"/>
+      <circle cx="164" cy="56" r="3.5" opacity="0.85"/>
+      <circle cx="84" cy="52" r="2" opacity="0.7"/>
+      <circle cx="190" cy="134" r="2" opacity="0.55"/>
+    </g>
+    <g transform="translate(120 176) rotate(19)">
+      <rect x="-45" y="-7" width="90" height="14" rx="7" fill="#4A2317"/>
+      <circle cx="-43" cy="0" r="7" fill="#7B3C22"/>
+    </g>
+    <g transform="translate(120 176) rotate(-19)">
+      <rect x="-45" y="-7" width="90" height="14" rx="7" fill="#69301C"/>
+      <circle cx="43" cy="0" r="7" fill="#8C4A2B"/>
+    </g>
+    <path fill="url(#foD)" d="M120 36
+      C 134 66, 160 84, 160 120
+      C 160 152, 144 176, 120 176
+      C 96 176, 80 152, 80 120
+      C 80 99, 91 87, 99 66
+      C 103 82, 110 91, 115 99
+      C 118 84, 116 60, 120 36 Z"/>
+    <path fill="url(#fmD)" d="M120 80
+      C 130 100, 146 113, 146 136
+      C 146 157, 135 169, 120 169
+      C 105 169, 94 157, 94 136
+      C 94 123, 105 116, 109 104
+      C 112 114, 117 119, 120 80 Z"/>
+    <path fill="url(#fiD)" d="M120 118
+      C 126 130, 135 138, 135 149
+      C 135 160, 128 166, 120 166
+      C 112 166, 105 160, 105 149
+      C 105 140, 114 134, 120 118 Z"/>
+    <g>
+      <rect x="60" y="196" width="120" height="16" rx="5" fill="#FFCB05"/>
+      <g fill="#E4322B">
+        <rect x="70" y="196" width="10" height="16"/>
+        <rect x="96" y="196" width="10" height="16"/>
+        <rect x="122" y="196" width="10" height="16"/>
+        <rect x="148" y="196" width="10" height="16"/>
+      </g>
+    </g>
+  </g>
+
+  <text x="286" y="150" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="118" font-weight="800" letter-spacing="-3" fill="url(#txtD)">revetlla</text>
+  <text x="292" y="196" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="30" font-weight="600" letter-spacing="3.5" fill="#FF9E4A">CATALUNYA · ANDORRA</text>
+</svg>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Revetlla: foguera de revetlla amb senyera">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C0A1E"/>
+      <stop offset="0.55" stop-color="#221039"/>
+      <stop offset="1" stop-color="#3A0F2E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.62" r="0.55">
+      <stop offset="0" stop-color="#FF8A1F" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#FF6B2C" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FF6B2C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameOuter" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FFC93C"/>
+      <stop offset="0.45" stop-color="#FF8A1F"/>
+      <stop offset="1" stop-color="#E4322B"/>
+    </linearGradient>
+    <linearGradient id="flameMid" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="#FFE47A"/>
+      <stop offset="0.6" stop-color="#FFB627"/>
+      <stop offset="1" stop-color="#FF6B2C"/>
+    </linearGradient>
+    <linearGradient id="flameInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C9"/>
+      <stop offset="1" stop-color="#FFD84D"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="112" fill="none" stroke="#FFC93C" stroke-opacity="0.14" stroke-width="3"/>
+  <circle cx="256" cy="300" r="196" fill="url(#glow)"/>
+
+  <!-- espurnes -->
+  <g fill="#FFC93C">
+    <circle cx="132" cy="176" r="5" opacity="0.9"/>
+    <circle cx="386" cy="206" r="4" opacity="0.75"/>
+    <circle cx="348" cy="120" r="6" opacity="0.85"/>
+    <circle cx="176" cy="112" r="3.5" opacity="0.7"/>
+    <circle cx="406" cy="286" r="3" opacity="0.55"/>
+    <circle cx="116" cy="262" r="4" opacity="0.6"/>
+    <circle cx="296" cy="86" r="3" opacity="0.65"/>
+  </g>
+  <g fill="#FF6B2C">
+    <circle cx="214" cy="132" r="3" opacity="0.8"/>
+    <circle cx="372" cy="164" r="3" opacity="0.7"/>
+    <circle cx="150" cy="212" r="2.5" opacity="0.6"/>
+  </g>
+
+  <!-- troncs -->
+  <g transform="translate(256 372) rotate(19)">
+    <rect x="-96" y="-14" width="192" height="28" rx="14" fill="#4A2317"/>
+    <circle cx="-92" cy="0" r="14" fill="#7B3C22"/>
+    <circle cx="-92" cy="0" r="6" fill="#B96A3E"/>
+  </g>
+  <g transform="translate(256 372) rotate(-19)">
+    <rect x="-96" y="-14" width="192" height="28" rx="14" fill="#69301C"/>
+    <circle cx="92" cy="0" r="14" fill="#8C4A2B"/>
+    <circle cx="92" cy="0" r="6" fill="#C97C4B"/>
+  </g>
+
+  <!-- flama gran -->
+  <path fill="url(#flameOuter)" d="M256 78
+    C 286 140, 340 178, 340 254
+    C 340 322, 306 372, 256 372
+    C 206 372, 172 322, 172 254
+    C 172 210, 196 186, 212 142
+    C 220 176, 234 194, 244 210
+    C 250 178, 248 128, 256 78 Z"/>
+  <!-- flama mitjana -->
+  <path fill="url(#flameMid)" d="M256 168
+    C 276 210, 310 238, 310 286
+    C 310 330, 288 356, 256 356
+    C 224 356, 202 330, 202 286
+    C 202 258, 224 244, 232 218
+    C 238 240, 248 250, 256 168 Z"/>
+  <!-- cor -->
+  <path fill="url(#flameInner)" d="M256 246
+    C 268 272, 286 288, 286 312
+    C 286 336, 272 348, 256 348
+    C 240 348, 226 336, 226 312
+    C 226 292, 244 280, 256 246 Z"/>
+
+  <!-- senyera -->
+  <g>
+    <rect x="128" y="418" width="256" height="34" rx="10" fill="#FFCB05"/>
+    <g fill="#E4322B">
+      <rect x="150" y="418" width="22" height="34"/>
+      <rect x="206" y="418" width="22" height="34"/>
+      <rect x="262" y="418" width="22" height="34"/>
+      <rect x="318" y="418" width="22" height="34"/>
+    </g>
+    <rect x="128" y="418" width="256" height="34" rx="10" fill="none" stroke="#0C0A1E" stroke-opacity="0.25" stroke-width="2"/>
+  </g>
+</svg>

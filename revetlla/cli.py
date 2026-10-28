@@ -1,10 +1,10 @@
-"""CLI de Eventero: busca eventos en Cataluña y Andorra desde varias fuentes.
+"""CLI de Revetlla: busca eventos en Cataluña y Andorra desde varias fuentes.
 
 Ejemplos:
-    eventero search --from 2026-11-01 --to 2026-11-07
-    eventero search --days 3 --where girona
-    eventero search --from hoy --days 10 --source gencat,femturisme --format json
-    eventero sources
+    revetlla search --from 2026-11-01 --to 2026-11-07
+    revetlla search --days 3 --where girona
+    revetlla search --from hoy --days 10 --source gencat,femturisme --format json
+    revetlla sources
 """
 
 from __future__ import annotations
@@ -23,17 +23,44 @@ from .models import Event, merge_duplicates
 from .render import render
 from . import sources as sources_mod
 
+BANNER = r"""
+   (  )   ) .      revetlla
+    ) (  ( .       agenda de Catalunya i Andorra
+   . ) ) . )       6 fonts · 1 foguera
+"""
+
+
+def _supports_color() -> bool:
+    return sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
+
+
+def print_banner() -> None:
+    """Foguera de benvinguda (només en TTY i sense NO_COLOR)."""
+    if not _supports_color():
+        print("revetlla — agenda de Cataluña y Andorra")
+        return
+    flame = "\033[38;5;214m"
+    ember = "\033[38;5;208m"
+    seny = "\033[38;5;196m"
+    dim = "\033[2m"
+    reset = "\033[0m"
+    print()
+    print(f"{flame}      (  .  )      {ember}revetlla{reset}")
+    print(f"{ember}    .  )  (  .     {dim}agenda de Catalunya i Andorra{reset}")
+    print(f"{seny}   ▔▔▔▔▔▔▔▔▔▔▔    {dim}6 fonts · 1 foguera{reset}")
+    print()
+
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="eventero",
+        prog="revetlla",
         description=(
-            "Agenda unificada de eventos en Cataluña y Andorra. "
+            "Revetlla — agenda unificada de eventos en Cataluña y Andorra. "
             "Fuentes: femturisme.cat, festacatalunya.cat, catalunya.com, "
             "agenda.cultura.gencat.cat, catalunyaturisme.cat, mercadillosemanal.com"
         ),
     )
-    p.add_argument("--version", action="version", version=f"eventero {__version__}")
+    p.add_argument("--version", action="version", version=f"revetlla {__version__}")
     sub = p.add_subparsers(dest="command")
 
     s = sub.add_parser("search", help="Busca eventos en un rango de fechas")
@@ -90,7 +117,7 @@ def cmd_search(args: argparse.Namespace) -> int:
     try:
         chosen = sources_mod.resolve(_split_sources(args.source))
     except KeyError as exc:
-        print(f"[eventero] {exc}", file=sys.stderr)
+        print(f"[revetlla] {exc}", file=sys.stderr)
         return 2
 
     ttl = 0 if args.no_cache else args.cache_ttl
@@ -104,12 +131,12 @@ def cmd_search(args: argparse.Namespace) -> int:
         result = src.fetch(dfrom, dto, **opts)
         if args.verbose:
             print(
-                f"[eventero] {src.id}: {result.status} · {len(result.events)} eventos "
+                f"[revetlla] {src.id}: {result.status} · {len(result.events)} eventos "
                 f"· {result.elapsed:.2f}s",
                 file=sys.stderr,
             )
             if result.error:
-                print(f"[eventero] {src.id}: {result.error}", file=sys.stderr)
+                print(f"[revetlla] {src.id}: {result.error}", file=sys.stderr)
         return result
 
     with ThreadPoolExecutor(max_workers=min(6, len(chosen))) as pool:
@@ -138,7 +165,7 @@ def cmd_search(args: argparse.Namespace) -> int:
     if args.limit and args.limit > 0:
         filtered = filtered[: args.limit]
 
-    title = "Agenda: Cataluña y Andorra" if len(scopes) == 2 else (
+    title = "Revetlla · Cataluña y Andorra" if len(scopes) == 2 else (
         "Agenda: Cataluña" if CATALONIA in scopes else "Agenda: Andorra"
     )
     if args.where:
@@ -158,13 +185,13 @@ def cmd_search(args: argparse.Namespace) -> int:
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(output)
-        print(f"[eventero] {len(filtered)} eventos → {os.path.abspath(args.out)}", file=sys.stderr)
+        print(f"[revetlla] {len(filtered)} eventos → {os.path.abspath(args.out)}", file=sys.stderr)
     else:
         sys.stdout.write(output)
 
     if not filtered:
         print(
-            "[eventero] sin resultados; prueba otro rango, --source o --where",
+            "[revetlla] sin resultados; prueba otro rango, --source o --where",
             file=sys.stderr,
         )
     return 0
@@ -195,10 +222,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command in (None, "help"):
+        print_banner()
         parser.print_help()
         return 0
     if args.command == "version":
-        print(f"eventero {__version__}")
+        print(f"revetlla {__version__}")
         return 0
     if args.command == "sources":
         return cmd_sources(args)

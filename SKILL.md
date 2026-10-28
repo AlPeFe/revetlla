@@ -1,5 +1,5 @@
 ---
-name: eventero
+name: revetlla
 description: Busca eventos, fiestas y ferias en Cataluña y Andorra por rango de fechas con fuente y enlace. Use when the user asks what to do / events / agenda / fiestas / ferias / mercadillos in Catalonia or Andorra on given dates.
 license: MIT
 metadata:
@@ -9,7 +9,7 @@ metadata:
   author: Alex (AlPeFe)
 ---
 
-# Eventero — agenda de Cataluña y Andorra
+# Revetlla — agenda de Cataluña y Andorra
 
 Skill/CLI que consulta **seis fuentes públicas** de agenda, normaliza los eventos,
 filtra por **fechas**, **lugar** y **texto**, y devuelve resultados **con la fuente
@@ -44,36 +44,36 @@ funcione en cualquier harness (Hermes, Claude Code/Desktop, Codex, Cursor, n8n�
 
 ```bash
 # desde el repo, sin instalar nada
-python3 -m eventero search --from 2026-11-01 --to 2026-11-07
+python3 -m revetlla search --from 2026-11-01 --to 2026-11-07
 
 # instalado como comando
 pipx install .        # o: pip install --user -e .
-eventero search --days 3 --where girona
+revetlla search --days 3 --where girona
 ```
 
 ### Ejemplos canónicos
 
 ```bash
 # 1) Fin de semana próximo, todas las fuentes, markdown con enlaces
-eventero search --from hoy --days 3
+revetlla search --from hoy --days 3
 
 # 2) Rango explícito + filtro de lugar + sólo eventos gratuitos
-eventero search --from 2026-11-01 --to 2026-11-15 --where "baix empordà" --free
+revetlla search --from 2026-11-01 --to 2026-11-15 --where "baix empordà" --free
 
 # 3) Un tipo de evento (búsqueda de texto en título/descripción)
-eventero search --days 14 --q "jazz" --limit 20
+revetlla search --days 14 --q "jazz" --limit 20
 
 # 4) JSON para procesar en código
-eventero search --from 2026-11-01 --to 2026-11-07 --format json -o eventos.json
+revetlla search --from 2026-11-01 --to 2026-11-07 --format json -o eventos.json
 
 # 5) Sólo Andorra
-eventero search --from 2026-10-26 --to 2026-11-02 --region andorra
+revetlla search --from 2026-10-26 --to 2026-11-02 --region andorra
 
 # 6) Sólo eventos que EMPIEZAN en el rango (excluye exposiciones ya en curso)
-eventero search --days 7 --starting --source gencat,femturisme
+revetlla search --days 7 --starting --source gencat,femturisme
 
 # 7) Fuentes disponibles
-eventero sources
+revetlla sources
 ```
 
 ## Reglas de respuesta (importantes)
@@ -108,8 +108,8 @@ Campos clave por evento: `title`, `url`, `source`, `source_url`, `start`, `end`,
 
 ```python
 from datetime import date
-from eventero.sources import resolve
-from eventero.filters import apply_filters
+from revetlla.sources import resolve
+from revetlla.filters import apply_filters
 
 results = [src.fetch(date(2026, 11, 1), date(2026, 11, 7), cache_ttl=1800)
            for src in resolve(["all"])]
@@ -122,7 +122,7 @@ for ev in sorted(week, key=lambda e: e.start):
 ## Notas y trampas conocidas
 
 - **Cloudflare**: `catalunyaturisme.cat` y `mercadillosemanal.com` responden 403 a
-  `curl` sin cabeceras de navegador; el módulo `eventero/http.py` envía User-Agent
+  `curl` sin cabeceras de navegador; el módulo `revetlla/http.py` envía User-Agent
   real y `Accept-Language`. Si aun así bloquea, el informe lo marca como error.
 - **festacatalunya** no tiene filtro de fechas en su API: se descarga el catálogo
   completo (≈1.900 eventos, ~3 s con 8 hilos) y se cachea 6 h.
@@ -130,7 +130,7 @@ for ev in sorted(week, key=lambda e: e.start):
   por cada día del rango que coincide con su día de la semana.
 - **Fechas centinela** (`09/09/9999`) o rangos >3 años se normalizan a "sin fin" y se
   marcan `ongoing`.
-- **Caché**: `~/.cache/eventero/` (o `EVENTERO_CACHE_DIR`). TTL por fuente:
+- **Caché**: `~/.cache/revetlla/` (o `REVETLLA_CACHE_DIR`). TTL por fuente:
   femturisme 30 min, gencat/catalunya.com/catalunyaturisme 30 min, festacatalunya 6 h,
   mercadillos 7 días. `--no-cache` la ignora; `--cache-ttl 0` la desactiva.
 - **Cortesía**: son webs públicas sin API oficial documentada (salvo Tribe y los
@@ -143,5 +143,5 @@ for ev in sorted(week, key=lambda e: e.start):
 | `ERROR: HTTP Error 403` en una fuente | Bloqueo anti-bot/CDN; reintenta más tarde o usa `--source` con las demás |
 | `0 eventos` en un rango | Prueba `--days 30`, revisa `--region`, o comprueba `--source` concreto con `-v` |
 | Salida enorme | `--limit 25`, `--starting`, o `--format table` |
-| `Fuente desconocida` | `eventero sources` lista los ids válidos |
+| `Fuente desconocida` | `revetlla sources` lista los ids válidos |
 | Todo tarda >30 s la primera vez | Normal: se llenan las cachés; las siguientes consultas bajan a 1-3 s |

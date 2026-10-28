@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 from datetime import date
 
-from eventero.filters import (
+from revetlla.filters import (
     ANDORRA,
     CATALONIA,
     apply_filters,
@@ -16,7 +16,7 @@ from eventero.filters import (
     split_scopes,
     text_matches,
 )
-from eventero.models import Event
+from revetlla.models import Event
 
 
 class TestParseDate(unittest.TestCase):

@@ -38,8 +38,8 @@ class FetchError(RuntimeError):
 
 
 def cache_dir() -> str:
-    base = os.environ.get("EVENTERO_CACHE_DIR") or os.path.join(
-        os.path.expanduser("~"), ".cache", "eventero"
+    base = os.environ.get("REVETLLA_CACHE_DIR") or os.path.join(
+        os.path.expanduser("~"), ".cache", "revetlla"
     )
     os.makedirs(base, exist_ok=True)
     return base

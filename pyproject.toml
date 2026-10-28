@@ -3,14 +3,14 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "eventero"
+name = "revetlla"
 version = "0.1.0"
-description = "Agenda unificada de eventos en Cataluña y Andorra (CLI + librería, cero dependencias)"
+description = "Revetlla — agenda unificada de eventos en Cataluña y Andorra (CLI + librería, cero dependencias)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Alex (AlPeFe)" }]
-keywords = ["events", "agenda", "catalunya", "andorra", "scraper", "cli", "ai-agents"]
+keywords = ["events", "agenda", "catalunya", "andorra", "revetlla", "scraper", "cli", "ai-agents"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",
@@ -20,13 +20,14 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-eventero = "eventero.cli:main"
+revetlla = "revetlla.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/AlPeFe/eventero"
+Homepage = "https://github.com/AlPeFe/revetlla"
+Source = "https://github.com/AlPeFe/revetlla"
 
 [tool.setuptools]
-packages = ["eventero", "eventero.sources"]
+packages = ["revetlla", "revetlla.sources"]
 
 [tool.setuptools.package-data]
-eventero = ["py.typed"]
+revetlla = ["py.typed"]

@@ -7,12 +7,12 @@ import json
 import unittest
 from datetime import date
 
-from eventero.models import merge_duplicates, sanitize_dates
-from eventero.sources.femturisme import parse_spanish_range
-from eventero.sources.festacatalunya import FestaCatalunyaSource
-from eventero.sources.gencat import GencatSource
-from eventero.sources.mercadillos import _parse_entries
-from eventero.sources.catalunya_com import CatalunyaComSource
+from revetlla.models import merge_duplicates, sanitize_dates
+from revetlla.sources.femturisme import parse_spanish_range
+from revetlla.sources.festacatalunya import FestaCatalunyaSource
+from revetlla.sources.gencat import GencatSource
+from revetlla.sources.mercadillos import _parse_entries
+from revetlla.sources.catalunya_com import CatalunyaComSource
 
 
 FEM_CARDS = """
@@ -167,12 +167,12 @@ class TestGencatMapping(unittest.TestCase):
 class TestCatalunyaComMapping(unittest.TestCase):
     def test_scope_filter_happens_downstream(self):
         # el adaptador conserva ambos; el filtro de ámbito descarta el de Madrid
-        from eventero.filters import apply_filters
+        from revetlla.filters import apply_filters
 
         src = CatalunyaComSource()
         events = []
         for item in CATALUNYA_COM["results"]:
-            from eventero.models import Event
+            from revetlla.models import Event
 
             events.append(
                 Event(
@@ -184,7 +184,7 @@ class TestCatalunyaComMapping(unittest.TestCase):
                     start=date.fromisoformat(item["dateStart"]),
                     end=date.fromisoformat(item["dateEnd"]),
                     city=item["location"],
-                    region=__import__("eventero.filters", fromlist=["region_for"]).region_for(
+                    region=__import__("revetlla.filters", fromlist=["region_for"]).region_for(
                         item["location"]
                     ),
                 )
@@ -201,7 +201,7 @@ class TestModelHelpers(unittest.TestCase):
         self.assertTrue(ongoing)
 
     def test_dedupe_across_sources(self):
-        from eventero.models import Event
+        from revetlla.models import Event
 
         def ev(title, src, url, city="Cambrils"):
             return Event(
