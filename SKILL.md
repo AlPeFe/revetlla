@@ -1,7 +1,7 @@
 ---
 name: revetlla
 description: Busca eventos, fiestas y ferias en Cataluña y Andorra por rango de fechas con fuente y enlace. Use when the user asks what to do / events / agenda / fiestas / ferias / mercadillos in Catalonia or Andorra on given dates.
-license: MIT
+license: LicenseRef-MITNC-1.0
 metadata:
   version: 0.1.0
   language: python

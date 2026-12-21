@@ -8,12 +8,11 @@ version = "0.1.0"
 description = "Revetlla — agenda unificada de eventos en Cataluña y Andorra (CLI + librería, cero dependencias)"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = { text = "LicenseRef-MITNC-1.0" }
 authors = [{ name = "Alex (AlPeFe)" }]
 keywords = ["events", "agenda", "catalunya", "andorra", "revetlla", "scraper", "cli", "ai-agents"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Environment :: Console",
   "Topic :: Utilities",
 ]

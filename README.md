@@ -14,7 +14,7 @@
   <img alt="tests" src="https://img.shields.io/badge/tests-24%20passing-E4322B">
   <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-221039">
   <img alt="deps" src="https://img.shields.io/badge/dependencies-0-FF8A1F">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-FFC93C">
+  <img alt="license" src="https://img.shields.io/badge/license-MITNC--1.0-FFC93C">
 </p>
 
 ---
@@ -256,4 +256,4 @@ evento incluye `source_url` y `url` para la atribución.
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE).
+MITNC-1.0 — ver [LICENSE](LICENSE).
